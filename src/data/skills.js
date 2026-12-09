@@ -27,6 +27,11 @@ const skills = [
   { name: 'JavaScript',  category: 'languages', level: 'intermediate', featured: false, enthusiast: true, icon: '🟨' },
   { name: 'React',       category: 'framework', level: 'intermediate', featured: false, enthusiast: true, icon: '⚛️' },
   { name: 'Playwright',  category: 'framework', level: 'intermediate', featured: false, enthusiast: true, icon: '🎭' },
+  { name: 'Next.js',     category: 'framework', level: 'intermediate', featured: false, enthusiast: true, icon: '▲'  },
+
+  // AI & Agents
+  { name: 'Claude Code',   category: 'ai', level: 'intermediate', featured: false, enthusiast: true, icon: '🤖' },
+  { name: 'Anthropic API', category: 'ai', level: 'intermediate', featured: false, enthusiast: true, icon: '🧠' },
 ]
 
 export default skills

@@ -6,6 +6,7 @@ const categoryMeta = [
   { id: 'cloud',     label: 'Cloud & Infrastructure', icon: '☁️',  color: '#6c63ff' },
   { id: 'cicd',      label: 'CI/CD & GitOps',         icon: '🔄',  color: '#ff6584' },
   { id: 'languages', label: 'Languages & Scripting',  icon: '💻',  color: '#43e8d8' },
+  { id: 'ai',        label: 'AI & Agents',            icon: '🤖',  color: '#ffb86b' },
 ]
 
 // Core expertise categories (exclude enthusiast-flagged skills)
@@ -80,7 +81,7 @@ export default function TechList({ compact = false }) {
             </h3>
           </div>
           <p className="tech-list__section-desc">
-            Languages I use in personal projects and actively deepening.
+            Languages and tools I use in personal projects and actively deepening.
           </p>
           <div className="tech-list__chips">
             {enthusiastSkills.map(skill => {

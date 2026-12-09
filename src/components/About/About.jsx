@@ -97,6 +97,7 @@ export default function About() {
               and I keep systems observable with Prometheus, Grafana, and the ELK stack.
               I care about cost efficiency as much as reliability: right-sized infrastructure and smart scaling decisions
               are part of how I deliver value. Backend and frontend skills in Go and JavaScript round out my toolkit.
+              Outside work I build with Claude: I use Claude Code to develop my EZLuga side project, and I&apos;ve integrated Claude through the Anthropic API into its AI rental assistant.
             </p>
 
             <div className="about__highlights">

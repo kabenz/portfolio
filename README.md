@@ -26,7 +26,7 @@ A visual overview of my proficiency across three areas:
 - **Languages & Scripting** — Python, Bash, PowerShell, Go, JavaScript
 
 ### Projects
-A selection of engineering projects I've worked on, including an Internal Developer Platform, a GitOps CI/CD Framework, an Azure IaC Module Library, and an Observability Stack built on Prometheus, Grafana, and ELK.
+Side projects I've built, including EZLuga (an equipment rental marketplace in Go and React), its Claude-powered rental assistant, and AT Data Hub (tax-data automation for accounting professionals).
 
 ### Contact
 A contact form and direct links to reach me via LinkedIn, GitHub, or email.
