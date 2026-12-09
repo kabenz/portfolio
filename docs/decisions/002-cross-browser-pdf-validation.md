@@ -123,3 +123,27 @@ and workarounds (e.g. a user-facing note) would add friction with little benefit
 - The avatar circle reliably renders as a solid purple disc across all tested browsers.
 - Improved typography at page breaks (fewer isolated lines).
 - Light-mode colours are enforced in all print output regardless of OS settings.
+
+---
+
+## Amendment — 2026-12-09: two-page CV
+
+The CV was restructured to lead with results (pitch, key results, "Results" before
+"Responsibilities") and to add side projects and the portfolio link. Print layout changes:
+
+- **Entries may split across pages.** `break-inside: avoid` on the whole `.cv__exp-entry` left
+  page 1 half empty. Instead, headers, descriptions and labels avoid a break *after* them,
+  single bullets avoid breaking inside, and the stack line avoids a break *before* it.
+- **Plain white paper.** `html, body { background: #fff }` in print: the site's tinted body
+  background printed as a grey block under the content on short last pages.
+- **Denser print:** stack shown as one text line instead of chips, skills as plain text lines
+  (no `TechList` on the CV), dates and location on one line, `@page` margins 12 mm × 14 mm.
+- **Only the most recent role lists responsibilities** (`CV_DETAILED_ROLES` in `CV.jsx`); older
+  roles show results and stack. At 2 the PDF runs onto a third page.
+- **Space savers that cut no content:** the portfolio link sits on the Side Projects title line,
+  and in print the "Certifications" sub-heading is hidden (the section title already names it).
+- **File name and export:** superseded by [ADR 004](004-prebuilt-cv-pdf.md). The CV is now a PDF
+  pre-built at deploy time and downloaded as "José Perdigão - CV.pdf"; `react-to-print` is gone.
+
+Measured with headless Chrome `--print-to-pdf` on `/cv` (A4): 2 pages, links kept as PDF
+annotations. Page 2 is full; adding content will need a trade-off elsewhere.

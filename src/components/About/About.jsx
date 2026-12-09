@@ -5,8 +5,8 @@ import './About.css'
 const highlights = [
   { icon: '🚀', title: 'Automation at Scale', desc: 'Designed and standardised CI/CD patterns for 30+ product teams, slashing pipeline onboarding from days to under 2 hours' },
   { icon: '☁️', title: 'Cloud-Native Expert', desc: 'Deep hands-on experience with Azure, AKS, and Kubernetes — architecting multi-team developer platforms that scale with the business' },
-  { icon: '💰', title: 'Cost Optimisation', desc: 'Delivered measurable cloud and infrastructure cost reductions through right-sizing, auto-scaling, and FinOps-aligned platform design' },
-  { icon: '🤝', title: 'Technical Leadership', desc: 'Mentoring engineers, driving platform adoption, and leading PoCs that become production standards — moving towards a Lead/Staff role' },
+  { icon: '💰', title: 'Cost Optimisation', desc: '~20% lower cloud spend after moving 8 App Services to AKS; ~30% lower CI runner costs through right-sizing and auto-scaling' },
+  { icon: '🤝', title: 'Technical Leadership', desc: 'Teams adopt what I build: PoCs that became production standards, and product teams guided through the move to GitHub Actions' },
 ]
 
 export default function About() {
@@ -81,6 +81,12 @@ export default function About() {
                 <span className="about__fact-icon">🎓</span>
                 <span>Computer Engineering</span>
               </div>
+              {profile.interests?.length > 0 && (
+                <div className="about__fact">
+                  <span className="about__fact-icon">💡</span>
+                  <span>Interests: {profile.interests.join(', ')}</span>
+                </div>
+              )}
             </div>
           </div>
 
@@ -98,6 +104,7 @@ export default function About() {
               I care about cost efficiency as much as reliability: right-sized infrastructure and smart scaling decisions
               are part of how I deliver value. Backend and frontend skills in Go and JavaScript round out my toolkit.
               Outside work I build with Claude: I use Claude Code to develop my EZLuga side project, and I&apos;ve integrated Claude through the Anthropic API into its AI rental assistant.
+              Next, I&apos;m keen to learn AI in depth, well beyond using it day to day.
             </p>
 
             <div className="about__highlights">

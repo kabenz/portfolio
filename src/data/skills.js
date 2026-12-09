@@ -34,4 +34,15 @@ const skills = [
   { name: 'Anthropic API', category: 'ai', level: 'intermediate', featured: false, enthusiast: true, icon: '🧠' },
 ]
 
+/**
+ * Display order and labels for core skill categories (shared by TechList and the CV).
+ * @type {Array<{ id: string, label: string, icon: string, color: string }>}
+ */
+export const skillCategories = [
+  { id: 'cloud',     label: 'Cloud & Infrastructure', icon: '☁️',  color: '#6c63ff' },
+  { id: 'cicd',      label: 'CI/CD & GitOps',         icon: '🔄',  color: '#ff6584' },
+  { id: 'languages', label: 'Languages & Scripting',  icon: '💻',  color: '#43e8d8' },
+  { id: 'ai',        label: 'AI & Agents',            icon: '🤖',  color: '#ffb86b' },
+]
+
 export default skills

@@ -1,6 +1,6 @@
 # ADR 001 — PDF Export Strategy for the CV Page
 
-**Status:** Accepted  
+**Status:** Superseded by [ADR 004](004-prebuilt-cv-pdf.md) (the CV is now a pre-built PDF, downloaded directly)  
 **Date:** 2026-03-27  
 **Route:** `/cv`
 

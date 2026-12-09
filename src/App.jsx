@@ -87,10 +87,10 @@ function App() {
       <main>
         <Hero />
         <About />
-        <Skills />
         <Experience />
-        <Education />
         <Projects />
+        <Skills />
+        <Education />
         <Hobbies />
         <Contact />
       </main>

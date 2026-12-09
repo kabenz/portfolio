@@ -34,6 +34,11 @@
  * @property {string} [headline] - Short professional title, e.g. 'Platform Engineer'
  * @property {string} [summary]  - Short professional summary
  * @property {string} [status]   - Availability/status text shown in hero badge
+ * @property {string} [pitch]    - Headline written as the reader's outcome (hero and CV)
+ * @property {string} [pitchDetail] - One or two lines of proof under the headline
+ * @property {Array<{ value: string, label: string }>} [keyResults] - Headline results (hero stats and the top of the CV)
+ * @property {string} [portfolio] - Public URL of the online portfolio, linked from the CV
+ * @property {string[]} [interests] - Professional interests (About quick facts and the CV)
  * @property {string} [location] - City / country
  * @property {string} [photo]    - URL of the profile photo (e.g. '/profile.jpg'). Falls back to initials avatar when omitted.
  *

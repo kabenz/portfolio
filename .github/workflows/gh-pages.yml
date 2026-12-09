@@ -33,6 +33,10 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Renders the downloadable CV PDF with the runner's Google Chrome; fails if it runs past two A4 pages.
+      - name: Build CV PDF
+        run: npm run build:cv
+
       - name: Setup Pages
         uses: actions/configure-pages@v6
 

@@ -26,7 +26,7 @@ export default function Projects() {
           <p className="section-label">My Work</p>
           <h2 className="section-title">Side Projects</h2>
           <p className="section-subtitle">
-            Personal projects I&apos;ve built
+            Products I&apos;ve built and run end to end, outside my day job
           </p>
         </div>
 

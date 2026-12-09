@@ -81,7 +81,7 @@
   flex-shrink: 0;
 }
 
-.cv__print-btn {
+.cv__download-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -92,11 +92,12 @@
   background: transparent;
   border: 1.5px solid var(--color-accent-primary);
   border-radius: var(--radius-full);
+  text-decoration: none;
   cursor: pointer;
   transition: background 0.18s, color 0.18s;
 }
 
-.cv__print-btn:hover {
+.cv__download-btn:hover {
   background: var(--color-accent-primary);
   color: white;
 }
@@ -129,6 +130,43 @@
   font-size: 0.9rem;
   line-height: 1.6;
   margin-bottom: var(--spacing-sm);
+}
+
+.cv__pitch {
+  color: var(--color-text-primary);
+  font-weight: 700;
+}
+
+/* Key results row */
+.cv__key-results {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--spacing-sm);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.cv__key-result {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-full);
+  background: var(--color-card-bg);
+}
+
+.cv__key-result-value {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-accent-primary);
+}
+
+.cv__key-result-label {
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
 }
 
 /* Contact strip */
@@ -282,11 +320,110 @@
   color: var(--color-text-muted);
 }
 
-/* ── Skills ── */
+.cv__exp-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-top: 0.15rem;
+}
+
+/* ── Side projects ── */
+.cv__projects {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.cv__proj-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.cv__proj-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.cv__proj-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.cv__proj-link {
+  font-size: 0.8rem;
+}
+
+.cv__proj-brief {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+}
+
+/* A small link on the right of a section title (keeps it on the title's line). */
+.cv__section-title--with-aside {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.cv__section-aside {
+  font-family: var(--font-primary);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--color-text-muted);
+}
+
+/* ── Skills (plain text lines) ── */
 .cv__skills {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md);
+  gap: var(--spacing-sm);
+}
+
+.cv__skill-lines {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.cv__skill-line {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: var(--spacing-sm);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.cv__skill-category {
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.cv__skill-names {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+@media (max-width: 600px) {
+  .cv__skill-line {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
 }
 
 /* ── Education ── */
@@ -451,11 +588,11 @@
 /* ── Print / PDF ── */
 @media print {
   @page {
-    margin: 16mm;
+    margin: 12mm 14mm;
     size: A4;
   }
 
-  .cv__print-btn {
+  .cv__download-btn {
     display: none;
   }
 
@@ -471,7 +608,7 @@
 
   .cv__header {
     padding: 0 0 0.5rem;
-    margin-bottom: 0.7rem;
+    margin-bottom: 0.6rem;
     border-bottom-color: #ccc;
     border-bottom-width: 1px;
   }
@@ -511,6 +648,31 @@
     margin-bottom: 0.3rem;
   }
 
+  .cv__pitch {
+    color: #111;
+  }
+
+  .cv__key-results {
+    gap: 0.3rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .cv__key-result {
+    padding: 0.1rem 0.5rem;
+    background: #f5f4ff;
+    border-color: #d9d6ff;
+  }
+
+  .cv__key-result-value {
+    font-size: 0.74rem;
+    color: #6c63ff;
+  }
+
+  .cv__key-result-label {
+    font-size: 0.68rem;
+    color: #444;
+  }
+
   .cv__contact-strip {
     gap: 0.2rem 0.75rem;
   }
@@ -525,7 +687,7 @@
   }
 
   .cv__main {
-    gap: 0.7rem;
+    gap: 0.6rem;
   }
 
   .cv__section-title {
@@ -543,15 +705,39 @@
   }
 
   .cv__exp-list {
-    gap: 0.5rem;
+    gap: 0.4rem;
   }
 
+  /* Entries may split across pages (ADR 002 amendment); headers, labels and single bullets may not. */
   .cv__exp-entry {
-    padding-bottom: 0.5rem;
+    padding-bottom: 0.4rem;
     border-bottom-color: #eee;
+    gap: 0.15rem;
+  }
+
+  .cv__exp-header,
+  .cv__exp-description,
+  .cv__exp-label {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .cv__exp-achievement,
+  .cv__exp-tags {
     break-inside: avoid;
     page-break-inside: avoid;
-    gap: 0.2rem;
+  }
+
+  /* A stack line never starts a page on its own. */
+  .cv__exp-tags {
+    break-before: avoid;
+    page-break-before: avoid;
+  }
+
+  .cv__exp-label {
+    font-size: 0.62rem;
+    color: #666;
+    margin-top: 0.1rem;
   }
 
   .cv__exp-role {
@@ -572,28 +758,111 @@
     color: #555;
   }
 
+  /* Dates and location on one line instead of two. */
+  .cv__exp-meta {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 0.35rem;
+  }
+
+  .cv__exp-location::before {
+    content: '· ';
+    color: #999;
+  }
+
+  .cv__exp-achievements {
+    gap: 0.1rem;
+  }
+
   .cv__exp-description {
     font-size: 0.78rem;
     color: #333;
-    line-height: 1.4;
+    line-height: 1.35;
   }
 
   .cv__exp-achievement {
     font-size: 0.75rem;
     color: #333;
-    line-height: 1.4;
+    line-height: 1.35;
+  }
+
+  /* In print the stack is one line of text instead of chips: same content, a third of the height. */
+  .cv__exp-tags {
+    display: block;
+    margin-top: 0.05rem;
+    line-height: 1.35;
   }
 
   .cv__exp-tag {
-    font-size: 0.63rem;
-    background: #f5f5f5;
-    border-color: #ddd;
+    display: inline;
+    font-size: 0.66rem;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+    color: #555;
+  }
+
+  .cv__exp-tag + .cv__exp-tag::before {
+    content: ' · ';
+    color: #999;
+  }
+
+  .cv__projects {
+    gap: 0.35rem;
+  }
+
+  .cv__proj-list {
+    gap: 0.35rem;
+  }
+
+  .cv__proj-entry {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv__proj-name {
+    font-size: 0.85rem;
+    color: #111;
+  }
+
+  .cv__proj-link {
+    font-size: 0.7rem;
+  }
+
+  .cv__proj-brief {
+    font-size: 0.75rem;
+    color: #333;
+    line-height: 1.4;
+  }
+
+  .cv__section-aside {
+    font-size: 0.68rem;
     color: #555;
   }
 
   .cv__skills {
-    gap: 0.5rem;
+    gap: 0.35rem;
     break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .cv__skill-lines {
+    gap: 0.15rem;
+  }
+
+  .cv__skill-line {
+    grid-template-columns: 9.5rem 1fr;
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .cv__skill-category {
+    color: #111;
+  }
+
+  .cv__skill-names {
+    color: #333;
   }
 
   .cv__education {
@@ -601,15 +870,32 @@
   }
 
   .cv__edu-list {
-    gap: 0.4rem;
+    gap: 0.3rem;
   }
 
   .cv__edu-entry {
     padding-bottom: 0.4rem;
     border-bottom-color: #eee;
     gap: 0.1rem;
+    line-height: 1.35;
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  /* Dates stay on the degree's first line; the degree and school wrap beside them. */
+  .cv__edu-header {
+    flex-wrap: nowrap;
+    gap: 0 0.75rem;
+  }
+
+  .cv__edu-header > div {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .cv__edu-period {
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 
   .cv__edu-degree {
@@ -645,12 +931,15 @@
     page-break-inside: avoid;
   }
 
+  /* In print the section title ("Education & Certifications") already names it: skip the sub-heading
+     and separate the certificates from the degrees with a rule, like the entries above. */
   .cv__cert-group-title {
-    font-size: 0.78rem;
-    color: #111;
-    border-bottom-color: #ccc;
-    break-after: avoid;
-    page-break-after: avoid;
+    display: none;
+  }
+
+  .cv__cert-group {
+    border-top: 1px solid #eee;
+    padding-top: 0.3rem;
   }
 
   .cv__cert-entry {

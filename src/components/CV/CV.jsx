@@ -1,17 +1,69 @@
 /** @import { Profile } from '../../types/profile.js' */
 /** @import { ExperienceItem } from '../../types/experience.js' */
-import { useRef } from 'react'
-import { useReactToPrint } from 'react-to-print'
-import TechList from '../TechList/TechList.jsx'
+import { useEffect } from 'react'
 import profile from '../../data/profile.js'
 import experiences from '../../data/experience.js'
+import projects from '../../data/projects.js'
+import skills, { skillCategories } from '../../data/skills.js'
 import { educationItems, certifications } from '../../data/education.js'
 import { parseDateString } from '../../utils/experienceUtils.js'
+import { cvPdfHref, cvPdfDownloadName } from '../../utils/cvDownload.js'
 import './CV.css'
+
+/**
+ * How many of the most recent roles show their responsibilities on the CV.
+ * Older roles show results only (their stack line stays), which keeps the PDF to two A4 pages.
+ * The website still shows everything. At 2 the PDF runs onto a third page.
+ */
+const CV_DETAILED_ROLES = 1
+
+/** Only projects with a `brief` appear on the CV. */
+const cvProjects = projects.filter(project => project.brief)
+
+/** Core skills grouped by category, as plain text (easier to skim and to parse than chips). */
+const coreSkillGroups = skillCategories
+  .map(cat => ({
+    label: cat.label,
+    names: skills.filter(s => s.category === cat.id && !s.enthusiast).map(s => s.name),
+  }))
+  .filter(group => group.names.length > 0)
+
+/** AI skills get their own line on the CV: it's the area being learned in depth. */
+const AI_CATEGORY = 'ai'
+const aiSkills = skills.filter(s => s.enthusiast && s.category === AI_CATEGORY).map(s => s.name)
+const exploringSkills = skills.filter(s => s.enthusiast && s.category !== AI_CATEGORY).map(s => s.name)
+
+/** "https://kabenz.github.io/portfolio/" → "kabenz.github.io/portfolio" */
+const displayUrl = url => url.replace(/^https?:\/\//, '').replace(/\/$/, '')
 
 const GitHubIcon = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" width="13" height="13" aria-hidden="true">
     <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+  </svg>
+)
+
+/* Contact icons are SVGs, not emoji: the PDF is rendered on a Linux build runner that may have no emoji font. */
+const MailIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="13" height="13" aria-hidden="true">
+    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+  </svg>
+)
+
+const PinIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="13" height="13" aria-hidden="true">
+    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+  </svg>
+)
+
+const PhoneIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width="13" height="13" aria-hidden="true">
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+  </svg>
+)
+
+const GlobeIcon = () => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="13" height="13" aria-hidden="true">
+    <circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
   </svg>
 )
 
@@ -22,8 +74,12 @@ const LinkedInIcon = () => (
 )
 
 export default function CV() {
-  const printRef = useRef(null)
-  const handlePrint = useReactToPrint({ contentRef: printRef })
+  // The tab title, and the title inside the PDF that Chrome renders from this page.
+  useEffect(() => {
+    const previousTitle = document.title
+    document.title = `${profile.fullName} - CV`
+    return () => { document.title = previousTitle }
+  }, [])
 
   /** Full name initials for the avatar placeholder */
   const initials = profile.fullName
@@ -35,7 +91,7 @@ export default function CV() {
 
   return (
     <div className="cv">
-      <div className="cv__container" ref={printRef}>
+      <div className="cv__container">
         <header className="cv__header">
           <div className="cv__header-inner">
             {/* Avatar */}
@@ -56,37 +112,57 @@ export default function CV() {
                   )}
                 </div>
                 <div className="cv__actions">
-                  <button className="cv__print-btn" onClick={handlePrint} aria-label="Open print dialog to print or save CV as PDF">
+                  <a className="cv__download-btn" href={cvPdfHref} download={cvPdfDownloadName}>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <polyline points="6 9 6 2 18 2 18 9" />
-                      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
-                      <rect x="6" y="14" width="12" height="8" />
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" />
                     </svg>
-                    Print / Save PDF
-                  </button>
+                    Download PDF
+                  </a>
                 </div>
               </div>
 
-              {profile.summary && (
+              {profile.pitch ? (
+                <p className="cv__summary">
+                  <strong className="cv__pitch">{profile.pitch}</strong>
+                  {profile.pitchDetail && <> {profile.pitchDetail}</>}
+                </p>
+              ) : profile.summary && (
                 <p className="cv__summary">{profile.summary}</p>
               )}
 
+              {profile.keyResults?.length > 0 && (
+                <ul className="cv__key-results" aria-label="Key results">
+                  {profile.keyResults.map(result => (
+                    <li key={result.label} className="cv__key-result">
+                      <span className="cv__key-result-value">{result.value}</span>
+                      <span className="cv__key-result-label">{result.label}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
               <ul className="cv__contact-strip">
+                {profile.portfolio && (
+                  <li className="cv__contact-item">
+                    <GlobeIcon />
+                    <a href={profile.portfolio} target="_blank" rel="noopener noreferrer" className="cv__contact-link">{displayUrl(profile.portfolio)}</a>
+                  </li>
+                )}
                 {profile.email && (
                   <li className="cv__contact-item">
-                    <span aria-hidden="true">✉</span>
+                    <MailIcon />
                     <a href={`mailto:${profile.email}`} className="cv__contact-link">{profile.email}</a>
                   </li>
                 )}
                 {(profile.address || profile.location) && (
                   <li className="cv__contact-item">
-                    <span aria-hidden="true">📍</span>
+                    <PinIcon />
                     <span>{profile.address ?? profile.location}</span>
                   </li>
                 )}
                 {profile.phone && (
                   <li className="cv__contact-item">
-                    <span aria-hidden="true">📞</span>
+                    <PhoneIcon />
                     <a href={`tel:${profile.phone}`} className="cv__contact-link">{profile.phone}</a>
                   </li>
                 )}
@@ -114,8 +190,9 @@ export default function CV() {
             <ul className="cv__exp-list">
               {[...experiences]
                 .sort((a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0))
-                .map((exp) => {
+                .map((exp, index) => {
                   const period = `${exp.startDate} – ${exp.endDate ?? 'Present'}`
+                  const showResponsibilities = index < CV_DETAILED_ROLES
                   return (
                     <li key={exp.id} className="cv__exp-entry">
                       <div className="cv__exp-header">
@@ -131,19 +208,25 @@ export default function CV() {
                         </div>
                       </div>
                       <p className="cv__exp-description">{exp.summary}</p>
-                      {exp.responsibilities?.length > 0 && (
-                        <ul className="cv__exp-achievements">
-                          {exp.responsibilities.map((r, i) => (
-                            <li key={`${exp.id}-r-${i}`} className="cv__exp-achievement">{r}</li>
-                          ))}
-                        </ul>
-                      )}
                       {exp.achievements?.length > 0 && (
-                        <ul className="cv__exp-achievements">
-                          {exp.achievements.map((a, i) => (
-                            <li key={`${exp.id}-a-${i}`} className="cv__exp-achievement">{a}</li>
-                          ))}
-                        </ul>
+                        <>
+                          <p className="cv__exp-label">Results</p>
+                          <ul className="cv__exp-achievements">
+                            {exp.achievements.map((a, i) => (
+                              <li key={`${exp.id}-a-${i}`} className="cv__exp-achievement">{a}</li>
+                            ))}
+                          </ul>
+                        </>
+                      )}
+                      {showResponsibilities && exp.responsibilities?.length > 0 && (
+                        <>
+                          <p className="cv__exp-label">Responsibilities</p>
+                          <ul className="cv__exp-achievements">
+                            {exp.responsibilities.map((r, i) => (
+                              <li key={`${exp.id}-r-${i}`} className="cv__exp-achievement">{r}</li>
+                            ))}
+                          </ul>
+                        </>
                       )}
                       {exp.technologies?.length > 0 && (
                         <div className="cv__exp-tags">
@@ -156,6 +239,70 @@ export default function CV() {
                   )
                 })}
             </ul>
+          </section>
+
+          {cvProjects.length > 0 && (
+            <section className="cv__projects">
+              <h2 className="cv__section-title cv__section-title--with-aside">
+                Side Projects
+                {profile.portfolio && (
+                  <span className="cv__section-aside">
+                    More on each:{' '}
+                    <a href={profile.portfolio} target="_blank" rel="noopener noreferrer" className="cv__contact-link">
+                      {displayUrl(profile.portfolio)}
+                    </a>
+                  </span>
+                )}
+              </h2>
+
+              <ul className="cv__proj-list">
+                {cvProjects.map((project) => (
+                  <li key={project.id} className="cv__proj-entry">
+                    <div className="cv__proj-header">
+                      <span className="cv__proj-name">{project.name}</span>
+                      {project.demoUrl && (
+                        <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="cv__contact-link cv__proj-link">
+                          {displayUrl(project.demoUrl)}
+                        </a>
+                      )}
+                    </div>
+                    <p className="cv__proj-brief">{project.brief}</p>
+                  </li>
+                ))}
+              </ul>
+
+            </section>
+          )}
+
+          <section className="cv__skills">
+            <h2 className="cv__section-title">Skills</h2>
+
+            <dl className="cv__skill-lines">
+              {coreSkillGroups.map((group) => (
+                <div key={group.label} className="cv__skill-line">
+                  <dt className="cv__skill-category">{group.label}</dt>
+                  <dd className="cv__skill-names">{group.names.join(', ')}</dd>
+                </div>
+              ))}
+              {exploringSkills.length > 0 && (
+                <div className="cv__skill-line">
+                  <dt className="cv__skill-category">Also exploring</dt>
+                  <dd className="cv__skill-names">{exploringSkills.join(', ')}</dd>
+                </div>
+              )}
+              {aiSkills.length > 0 && (
+                <div className="cv__skill-line">
+                  <dt className="cv__skill-category">AI, learning in depth</dt>
+                  <dd className="cv__skill-names">{aiSkills.join(', ')}</dd>
+                </div>
+              )}
+              {profile.interests?.length > 0 && (
+                <div className="cv__skill-line">
+                  <dt className="cv__skill-category">Interests</dt>
+                  <dd className="cv__skill-names">{profile.interests.join(', ')}</dd>
+                </div>
+              )}
+            </dl>
           </section>
 
           <section className="cv__education">
@@ -216,12 +363,6 @@ export default function CV() {
                 </ul>
               </div>
             )}
-          </section>
-
-          <section className="cv__skills">
-            <h2 className="cv__section-title">Technologies &amp; Skills</h2>
-
-            <TechList compact />
           </section>
 
         </main>

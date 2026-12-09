@@ -8,6 +8,8 @@ const projects = [
     name: "EZLuga",
     description:
       "Peer-to-peer equipment rental marketplace for Portugal — tools, machinery and event gear — built end to end as a side project: Go API, React storefront, staff admin panel and documentation site.",
+    brief:
+      "Peer-to-peer equipment rental marketplace for Portugal, built end to end and in pre-launch: Go API on Fly.io, React storefront on Cloudflare Pages and a staff admin panel. Developed with Claude Code.",
     repoUrl: null,
     demoUrl: "https://ezluga.pt",
     technologies: ["Go", "PostgreSQL", "Redis", "React", "TypeScript", "Tailwind CSS", "Docker", "Fly.io", "Cloudflare", "Claude Code"],
@@ -30,6 +32,8 @@ const projects = [
     name: "ZE dos Alugueres — AI Rental Assistant",
     description:
       "Conversational assistant for the EZLuga marketplace, powered by Claude. It asks a few guided questions, recommends the kind of equipment a job needs, finds real listings and drafts the enquiry email — it never sends anything on the visitor's behalf.",
+    brief:
+      "Claude-powered rental assistant for EZLuga, in preview: Claude Haiku (Anthropic Go SDK) in a tool-use loop over a knowledge base, the live listing search and an email drafter, streamed over SSE, with a hard daily spend cap.",
     repoUrl: null,
     demoUrl: null,
     technologies: ["Claude API", "Anthropic SDK", "Go", "Server-Sent Events", "React", "TypeScript"],
@@ -51,6 +55,8 @@ const projects = [
     name: "AT Data Hub",
     description:
       "Full-stack web portal that automates the retrieval and aggregation of tax data from Portugal's AT Portal for accounting professionals — eliminating hours of repetitive manual work per client per month.",
+    brief:
+      "Automates tax-data retrieval from Portugal's AT Portal for accounting firms (est. 3–4 hours saved per client per month): Go + Playwright backend, React front end, Next.js back office on Cloudflare Workers; cloud or on-prem.",
     repoUrl: null,
     demoUrl: null,
     technologies: ["React", "Next.js", "Go", "Postgres", "Playwright", "Tailwind CSS", "Docker", "Cloudflare Workers"],
@@ -79,7 +85,7 @@ const projects = [
     technologies: ["React", "Vite", "JavaScript", "CSS"],
     responsibilities: [
       "Architected a component-driven React SPA with client-side routing and data-driven content (no CMS needed).",
-      "Implemented a print-optimised /cv route using react-to-print for seamless PDF export.",
+      "Built a print-optimised /cv page that the deploy renders into a downloadable PDF with headless Chrome, failing the build if the CV runs past two A4 pages.",
       "Built a dynamic project filter and responsive card grid that adapts from mobile to widescreen.",
       "Optimised the Vite build pipeline for fast Time to Interactive and minimal bundle size.",
     ],

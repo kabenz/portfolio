@@ -167,6 +167,11 @@ ul, ol {
     color-scheme: light;
   }
 
+  html,
+  body {
+    background: #fff;
+  }
+
   body {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;

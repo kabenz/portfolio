@@ -67,6 +67,20 @@ export default function ExperienceItem({ exp, index }) {
 
         <p className="exp-card__description">{exp.summary}</p>
 
+        {exp.achievements?.length > 0 && (
+          <div className="exp-card__results">
+            <p className="exp-card__responsibilities-label">Results</p>
+            <ul className="exp-card__achievements">
+              {exp.achievements.map(a => (
+                <li key={a} className="exp-card__achievement">
+                  <span className="exp-card__achievement-bullet" aria-hidden="true">▸</span>
+                  {a}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         {exp.responsibilities?.length > 0 && (
           <div className="exp-card__responsibilities">
             <p className="exp-card__responsibilities-label">Responsibilities</p>
@@ -80,15 +94,6 @@ export default function ExperienceItem({ exp, index }) {
             </ul>
           </div>
         )}
-
-        <ul className="exp-card__achievements">
-          {(exp.achievements ?? []).map(a => (
-            <li key={a} className="exp-card__achievement">
-              <span className="exp-card__achievement-bullet" aria-hidden="true">▸</span>
-              {a}
-            </li>
-          ))}
-        </ul>
 
         <div className="exp-card__tags">
           {exp.technologies.map(tech => (

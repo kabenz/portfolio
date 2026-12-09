@@ -1,35 +1,9 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment } from 'react'
 import profile from '../../data/profile.js'
-import experiences from '../../data/experience.js'
-import { calculateYearsOfExperience } from '../../utils/experienceUtils.js'
+import { cvPdfHref, cvPdfDownloadName } from '../../utils/cvDownload.js'
 import './Hero.css'
 
-const ROLE = 'Senior Platform & DevOps Engineer'
-const yearsOfExperience = calculateYearsOfExperience(experiences)
-
 export default function Hero() {
-  const [displayText, setDisplayText] = useState('')
-  const [isDeleting, setIsDeleting] = useState(false)
-  const timeoutRef = useRef(null)
-
-  useEffect(() => {
-    const speed = isDeleting ? 60 : 100
-
-    if (!isDeleting && displayText === ROLE) {
-      timeoutRef.current = setTimeout(() => setIsDeleting(true), 3000)
-    } else if (isDeleting && displayText === '') {
-      timeoutRef.current = setTimeout(() => setIsDeleting(false), 600)
-    } else {
-      timeoutRef.current = setTimeout(() => {
-        setDisplayText(prev =>
-          isDeleting ? prev.slice(0, -1) : ROLE.slice(0, prev.length + 1)
-        )
-      }, speed)
-    }
-
-    return () => clearTimeout(timeoutRef.current)
-  }, [displayText, isDeleting])
-
   const handleScrollToProjects = e => {
     e.preventDefault()
     document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })
@@ -50,17 +24,17 @@ export default function Hero() {
           {profile.status ?? 'Available for opportunities'}
         </div>
 
-        <h1 className="hero__name fade-in visible">
-          Hi, I&apos;m <span className="hero__name-gradient">José Perdigão</span>
+        <p className="hero__intro fade-in visible">
+          Hi, I&apos;m <span className="hero__name-gradient">{profile.fullName}</span>
+          {profile.headline && <>, {profile.headline}</>}
+        </p>
+
+        <h1 className="hero__headline fade-in visible">
+          {profile.pitch ?? profile.headline}
         </h1>
 
-        <h2 className="hero__role fade-in visible">
-          <span className="hero__role-text">{displayText}</span>
-          <span className="hero__cursor" />
-        </h2>
-
-        {profile.summary && (
-          <p className="hero__tagline fade-in visible">{profile.summary}</p>
+        {profile.pitchDetail && (
+          <p className="hero__tagline fade-in visible">{profile.pitchDetail}</p>
         )}
 
         <div className="hero__cta fade-in visible">
@@ -70,11 +44,11 @@ export default function Hero() {
               <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
           </button>
-          <a href={`${import.meta.env.BASE_URL}cv`} className="btn btn--outline" target="_blank" rel="noopener noreferrer">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <a href={cvPdfHref} download={cvPdfDownloadName} className="btn btn--outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
             </svg>
-            <span>Export CV as PDF</span>
+            <span>Download CV (PDF)</span>
           </a>
         </div>
 
@@ -106,20 +80,15 @@ export default function Hero() {
         </div>
 
         <div className="hero__stats fade-in visible">
-          <div className="hero__stat">
-            <span className="hero__stat-value">30+</span>
-            <span className="hero__stat-label">Teams Enabled</span>
-          </div>
-          <div className="hero__stat-divider" />
-          <div className="hero__stat">
-            <span className="hero__stat-value">50+</span>
-            <span className="hero__stat-label">Pipelines Built</span>
-          </div>
-          <div className="hero__stat-divider" />
-          <div className="hero__stat">
-            <span className="hero__stat-value">{yearsOfExperience}+</span>
-            <span className="hero__stat-label">Years Experience</span>
-          </div>
+          {(profile.keyResults ?? []).map((stat, i) => (
+            <Fragment key={stat.label}>
+              {i > 0 && <div className="hero__stat-divider" />}
+              <div className="hero__stat">
+                <span className="hero__stat-value">{stat.value}</span>
+                <span className="hero__stat-label">{stat.label}</span>
+              </div>
+            </Fragment>
+          ))}
         </div>
       </div>
 

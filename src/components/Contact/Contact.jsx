@@ -1,18 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import ProfileCard from "../ProfileCard/ProfileCard";
 import profile from "../../data/profile";
 import "./Contact.css";
 
 export default function Contact() {
   const sectionRef = useRef(null);
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
-  const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState(null);
+  const mailto = `mailto:${profile.email}?subject=${encodeURIComponent("Platform engineering")}`;
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -32,11 +25,20 @@ export default function Contact() {
       <div className="container">
         <div className="section-header fade-in">
           <p className="section-label">Get In Touch</p>
-          <h2 className="section-title">Let&apos;s Work Together</h2>
+          <h2 className="section-title">
+            What are your teams trying to ship faster?
+          </h2>
           <p className="section-subtitle">
-            Interested in cloud architecture, DevOps consulting, or platform
-            engineering? Let&apos;s talk.
+            If you&apos;re hiring for a Senior or Lead platform role, or your
+            teams spend more time waiting on pipelines than shipping, I&apos;d
+            like to hear about it. A short email is enough.
           </p>
+        </div>
+
+        <div className="contact__cta fade-in">
+          <a href={mailto} className="btn btn--primary">
+            Send me an email
+          </a>
         </div>
 
         <div className="contact__grid">

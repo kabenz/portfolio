@@ -103,14 +103,27 @@
   50% { opacity: 0.6; box-shadow: 0 0 16px #4ade80; }
 }
 
-.hero__name {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 7vw, 5.5rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+.hero__intro {
+  font-size: clamp(1rem, 2.2vw, 1.3rem);
+  font-weight: 500;
+  color: var(--color-text-secondary);
   margin-bottom: var(--spacing-md);
+}
+
+.hero__intro .hero__name-gradient {
+  font-weight: 700;
+}
+
+.hero__headline {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5.2vw, 4rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  max-width: 900px;
+  margin: 0 auto var(--spacing-lg);
   color: var(--color-text-primary);
+  text-wrap: balance;
 }
 
 .hero__name-gradient {
@@ -118,37 +131,6 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-}
-
-.hero__role {
-  font-size: clamp(1.2rem, 3vw, 1.8rem);
-  font-weight: 400;
-  color: var(--color-text-secondary);
-  margin-bottom: var(--spacing-lg);
-  height: 2.2rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-}
-
-.hero__role-text {
-  color: var(--color-text-primary);
-}
-
-.hero__cursor {
-  display: inline-block;
-  width: 3px;
-  height: 1.4em;
-  background: var(--color-accent-primary);
-  margin-left: 2px;
-  animation: blink 1s step-end infinite;
-  border-radius: 1px;
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
 }
 
 .hero__tagline {

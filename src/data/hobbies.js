@@ -4,7 +4,7 @@
 const hobbies = [
   {
     id: 'paddel',
-    name: 'Paddel',
+    name: 'Padel',
     icon: '🎾',
     sortOrder: 1,
     photos: [],

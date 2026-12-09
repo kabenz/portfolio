@@ -1,13 +1,5 @@
-import skills from '../../data/skills.js'
+import skills, { skillCategories as categoryMeta } from '../../data/skills.js'
 import './TechList.css'
-
-/** @type {Array<{ id: string, label: string, icon: string, color: string }>} */
-const categoryMeta = [
-  { id: 'cloud',     label: 'Cloud & Infrastructure', icon: '☁️',  color: '#6c63ff' },
-  { id: 'cicd',      label: 'CI/CD & GitOps',         icon: '🔄',  color: '#ff6584' },
-  { id: 'languages', label: 'Languages & Scripting',  icon: '💻',  color: '#43e8d8' },
-  { id: 'ai',        label: 'AI & Agents',            icon: '🤖',  color: '#ffb86b' },
-]
 
 // Core expertise categories (exclude enthusiast-flagged skills)
 const expertiseCategories = categoryMeta
