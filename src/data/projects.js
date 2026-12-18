@@ -35,7 +35,7 @@ const projects = [
     brief:
       "Claude-powered rental assistant for EZLuga, in preview: Claude Haiku (Anthropic Go SDK) in a tool-use loop over a knowledge base, the live listing search and an email drafter, streamed over SSE, with a hard daily spend cap.",
     repoUrl: null,
-    demoUrl: "https://atdatahub.pt",
+    demoUrl: null,
     technologies: ["Claude API", "Anthropic SDK", "Go", "Server-Sent Events", "React", "TypeScript"],
     responsibilities: [
       "Integrated Claude Haiku through the Anthropic Go SDK with a tool-use loop over three tools: an equipment knowledge base, the marketplace's existing listing search, and an email drafter.",
@@ -58,7 +58,7 @@ const projects = [
     brief:
       "Automates tax-data retrieval from Portugal's AT Portal for accounting firms (est. 3–4 hours saved per client per month): Go + Playwright backend, React front end, Next.js back office on Cloudflare Workers; cloud or on-prem.",
     repoUrl: null,
-    demoUrl: null,
+    demoUrl: "https://atdatahub.pt",
     technologies: ["React", "Next.js", "Go", "Postgres", "Playwright", "Tailwind CSS", "Docker", "Cloudflare Workers"],
     responsibilities: [
       "Designed and implemented a Go backend with a Playwright-based headless browser to automate secure, authenticated AT Portal data retrieval.",
