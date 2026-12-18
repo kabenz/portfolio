@@ -35,7 +35,7 @@ const projects = [
     brief:
       "Claude-powered rental assistant for EZLuga, in preview: Claude Haiku (Anthropic Go SDK) in a tool-use loop over a knowledge base, the live listing search and an email drafter, streamed over SSE, with a hard daily spend cap.",
     repoUrl: null,
-    demoUrl: null,
+    demoUrl: "https://atdatahub.pt",
     technologies: ["Claude API", "Anthropic SDK", "Go", "Server-Sent Events", "React", "TypeScript"],
     responsibilities: [
       "Integrated Claude Haiku through the Anthropic Go SDK with a tool-use loop over three tools: an equipment knowledge base, the marketplace's existing listing search, and an email drafter.",

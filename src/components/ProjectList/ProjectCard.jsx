@@ -48,10 +48,10 @@ export default function ProjectCard({ project, index }) {
               target="_blank"
               rel="noopener noreferrer"
               className="proj-card__link proj-card__link--live"
-              aria-label={`${project.name} live demo`}
+              aria-label={`${project.name} live`}
             >
               <ExternalLinkIcon />
-              Live Demo
+              Live
             </a>
           )}
         </div>
